@@ -699,19 +699,11 @@ export default function HomeClient() {
               <div className="section-divider" />
             </div>
 
-            <div ref={msgGridRef} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "60px 80px", alignItems: "center" }}>
-              <div style={{
-                position: "relative", aspectRatio: "4/5", maxWidth: 420,
-                transform: msgVisible ? "translateX(0)" : "translateX(-32px)",
-                opacity: msgVisible ? 1 : 0,
-                transition: isMobile ? "none" : "transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94) 0ms, opacity 0.5s ease 0ms",
-              }}>
-                <Image src="/images/kuroki-yuta.webp" alt="代表取締役 黒木雄太" fill sizes="(max-width: 768px) 100vw, 420px" style={{ objectFit: "cover", borderRadius: "8px" }} />
-                <div style={{ position: "absolute", bottom: -16, right: -16, width: "70%", height: "70%", border: "1px solid rgba(21,38,59,0.15)", pointerEvents: "none", zIndex: -1 }} />
-              </div>
+            <div ref={msgGridRef} style={{ maxWidth: isMobile ? undefined : 1000, margin: "0 auto" }}>
               <div ref={msgTextRef} style={{
                 opacity: msgTextVisible ? 1 : 0,
-                transition: isMobile ? "none" : "opacity 0.55s ease 0ms",
+                transform: msgVisible || isMobile ? "translateY(0)" : "translateY(24px)",
+                transition: isMobile ? "none" : "opacity 0.55s ease 0ms, transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94) 0ms",
               }}>
                 {/* ラベル＋署名サイン */}
                 <style>{`
@@ -791,18 +783,6 @@ export default function HomeClient() {
                   .sf-desc { transition: color 0.3s 0.2s;
                   }
                 `}</style>
-                <div style={{ display: "block", marginBottom: 24 }}>
-                  <div style={{ display: "flex", width: "100%", alignItems: "flex-end", justifyContent: isMobile ? "center" : "space-between", gap: 16, marginBottom: 8 }}>
-                    <p style={{ fontSize: isMobile ? "0.7rem" : "0.82rem", letterSpacing: "0.18em", color: "#9d8c56", margin: 0, marginBottom: 8, marginLeft: isMobile ? 0 : 10, fontWeight: 700, lineHeight: 1.7, whiteSpace: "nowrap" }}>NEXT BRINO 最高経営責任者</p>
-                    <Image src="/images/ceo-sign.webp" alt="署名" width={isMobile ? 135 : 190} height={isMobile ? 59 : 83} style={{ objectFit: "contain", objectPosition: "right bottom", marginRight: isMobile ? 0 : 80, marginBottom: isMobile ? 0 : -4, filter: "brightness(0) saturate(100%) invert(13%) sepia(27%) saturate(1093%) hue-rotate(181deg) brightness(89%)" }} />
-                  </div>
-                  {/* ベースライン（常時表示・薄金） + スライドするゴールドハイライト */}
-                  <div style={{ position: "relative", width: "100%", height: 1, overflow: "hidden" }}>
-                    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(157,140,86,0.22) 0%, rgba(157,140,86,0.08) 100%)" }} />
-                    <div className="gold-highlight" />
-                  </div>
-                </div>
-
                 {isMobile ? (
                   <>
                     <div className="shimmer-border" style={{ background: "transparent", borderTop: "1px solid rgba(157,140,86,0.35)", borderLeft: "1px solid rgba(157,140,86,0.35)", borderBottom: "1px solid rgba(21,38,59,0.35)", borderRight: "1px solid rgba(21,38,59,0.35)", padding: "20px 8px 24px", marginBottom: 28 }}>
@@ -818,6 +798,14 @@ export default function HomeClient() {
                       </div>
                       <div style={{ width: "60%", margin: "4px auto 16px", height: 1, background: "linear-gradient(90deg, transparent 0%, rgba(157,140,86,0.5) 30%, rgba(157,140,86,0.5) 70%, transparent 100%)" }} />
                       <p style={{ fontSize: "0.88rem", lineHeight: 2, color: "#444", letterSpacing: "0.03em", margin: 0, whiteSpace: "pre-line", textAlign: "center" }}>{`人は誰かを想う時、最も強く優しくなれる。\n家族や恋人、友人、働く仲間、お客様。\n誰かのためにより良くしたいと願う気持ちは、\nいつの時代も人を前へ進ませ、\n社会を少しずつ良くしてきました。\n私たちが目指すのは、便利さや効率の先にある、\n一人ひとりの豊かで誇れる暮らしです。\nその原点を見失うことなく、理念である\n「繊細に想像し、大胆に創造する」を追求します。`}</p>
+                      <div style={{ position: "relative", width: "100%", height: 1, overflow: "hidden", margin: "20px 0 12px" }}>
+                        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(157,140,86,0.22) 0%, rgba(157,140,86,0.08) 100%)" }} />
+                        <div className="gold-highlight" />
+                      </div>
+                      <div style={{ display: "flex", flexDirection: "row", alignItems: "flex-end", justifyContent: "center", gap: 12 }}>
+                        <p style={{ fontSize: "0.6rem", letterSpacing: "0.1em", color: "#9d8c56", margin: "0 0 4px", fontWeight: 700, lineHeight: 1.7, whiteSpace: "nowrap" }}>NEXT BRINO 最高経営責任者</p>
+                        <Image src="/images/ceo-sign.webp" alt="署名" width={90} height={39} style={{ objectFit: "contain", filter: "brightness(0) saturate(100%) invert(13%) sepia(27%) saturate(1093%) hue-rotate(181deg) brightness(89%)" }} />
+                      </div>
                     </div>
                     <div style={{ display: "flex", justifyContent: "center", opacity: msgTextVisible ? 1 : 0, transition: isMobile ? "none" : "opacity 0.5s ease 160ms" }}>
                       <Link href="/message-kuroki-yuta" className="btn-view-more">VIEW MORE <span className="btn-arrow"></span></Link>
@@ -825,21 +813,29 @@ export default function HomeClient() {
                   </>
                 ) : (
                   <>
-                    <div className="shimmer-border" style={{ background: "transparent", borderTop: "1px solid rgba(157,140,86,0.35)", borderLeft: "1px solid rgba(157,140,86,0.35)", borderBottom: "1px solid rgba(21,38,59,0.35)", borderRight: "1px solid rgba(21,38,59,0.35)", padding: "24px 28px 32px", marginBottom: 32 }}>
+                    <div className="shimmer-border" style={{ background: "transparent", borderTop: "1px solid rgba(157,140,86,0.35)", borderLeft: "1px solid rgba(157,140,86,0.35)", borderBottom: "1px solid rgba(21,38,59,0.35)", borderRight: "1px solid rgba(21,38,59,0.35)", padding: "48px 64px 36px", marginBottom: 32 }}>
                       <div>
                         <Image
                           src="/images/top-message-title.webp"
                           alt="大切な人のために創る"
                           width={1920}
                           height={462}
-                          style={{ width: "clamp(200px, 26vw, 320px)", height: "auto", display: "block", marginBottom: -4, filter: "brightness(0) saturate(100%) invert(13%) sepia(27%) saturate(1093%) hue-rotate(181deg) brightness(89%)" }}
-                          sizes="430px"
+                          style={{ width: "clamp(260px, 32vw, 420px)", height: "auto", display: "block", marginBottom: -4, filter: "brightness(0) saturate(100%) invert(13%) sepia(27%) saturate(1093%) hue-rotate(181deg) brightness(89%)" }}
+                          sizes="480px"
                         />
                       </div>
-                      <div style={{ width: "80%", margin: "4px 0 20px", height: 1, background: "linear-gradient(90deg, rgba(157,140,86,0.5) 0%, rgba(157,140,86,0.5) 60%, transparent 100%)" }} />
-                      <p style={{ fontSize: "0.9rem", lineHeight: 2, color: "#444", letterSpacing: "0.04em", margin: 0, whiteSpace: "pre-line" }}>{`人は誰かを想う時、最も強く優しくなれる。\n家族や恋人、友人、働く仲間、お客様。\n誰かのためにより良くしたいと願う気持ちは、\n`}<span style={{ whiteSpace: "nowrap" }}>いつの時代も人を前へ進ませ、社会を少しずつ良くしてきました。</span>{`\n私たちが目指すのは、単なる便利さや効率の先にある、\n一人ひとりの豊かで誇れる暮らしです。\nその原点を見失うことなく、理念である\n「繊細に想像し、大胆に創造する」を体現し続けます。`}</p>
+                      <div style={{ width: "80%", margin: "4px 0 28px", height: 1, background: "linear-gradient(90deg, rgba(157,140,86,0.5) 0%, rgba(157,140,86,0.5) 60%, transparent 100%)" }} />
+                      <p style={{ fontSize: "1.05rem", lineHeight: 2.1, color: "#444", letterSpacing: "0.04em", margin: 0, whiteSpace: "pre-line" }}>{`人は誰かを想う時、最も強く優しくなれる。\n家族や恋人、友人、働く仲間、お客様。\n誰かのためにより良くしたいと願う気持ちは、\n`}<span style={{ whiteSpace: "nowrap" }}>いつの時代も人を前へ進ませ、社会を少しずつ良くしてきました。</span>{`\n私たちが目指すのは、単なる便利さや効率の先にある、\n一人ひとりの豊かで誇れる暮らしです。\nその原点を見失うことなく、理念である\n「繊細に想像し、大胆に創造する」を体現し続けます。`}</p>
+                      <div style={{ position: "relative", width: "100%", height: 1, overflow: "hidden", margin: "32px 0 16px" }}>
+                        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(157,140,86,0.22) 0%, rgba(157,140,86,0.08) 100%)" }} />
+                        <div className="gold-highlight" />
+                      </div>
+                      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "flex-end", gap: 24 }}>
+                        <p style={{ fontSize: "0.82rem", letterSpacing: "0.18em", color: "#9d8c56", margin: "0 0 8px", fontWeight: 700, lineHeight: 1.7, whiteSpace: "nowrap" }}>NEXT BRINO 最高経営責任者</p>
+                        <Image src="/images/ceo-sign.webp" alt="署名" width={190} height={83} style={{ objectFit: "contain", filter: "brightness(0) saturate(100%) invert(13%) sepia(27%) saturate(1093%) hue-rotate(181deg) brightness(89%)" }} />
+                      </div>
                     </div>
-                    <div style={{ display: "flex", justifyContent: "flex-end", opacity: msgTextVisible ? 1 : 0, transition: isMobile ? "none" : "opacity 0.5s ease 160ms" }}>
+                    <div style={{ display: "flex", justifyContent: "center", opacity: msgTextVisible ? 1 : 0, transition: isMobile ? "none" : "opacity 0.5s ease 160ms" }}>
                       <Link href="/message-kuroki-yuta" className="btn-view-more">VIEW MORE <span className="btn-arrow"></span></Link>
                     </div>
                   </>

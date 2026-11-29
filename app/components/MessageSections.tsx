@@ -212,32 +212,17 @@ export default function MessageSections() {
               </p>
             </div>
 
-            {/* プロフィール */}
-            <div className="ms-profile ms-profile--glass" style={fadeUp(s2.visible, 420, s2.isMobile)}>
-              <p className="ms-profile-label">― 代表プロフィール ―</p>
-              <div className="ms-text-block ms-text-block--white ms-text-block--profile">
-                {/* PC用 */}
-                <p className="ms-profile-pc">
-                  2001年生まれ。学生時代は長くサッカーに打ち込み、専門分野では主に健康・医療、情報、法律を学ぶ。
-                </p>
-                <p className="ms-profile-pc">
-                  ある日、休日の大人たちが友人と過ごす時間に仕事の悩みや不満を語り合う光景を目にする。<br />
-                  当時高校生だった私は、両親から仕事の不満を聞いたことがなく、そんな光景に違和感を覚える。<br />
-                  会社の問題か、本人の問題か、またはただの話の引き出しの1つだったのかはわからなかったが、<br />
-                  働く人の心と時間に余白をもたらす事ができる環境を創りたい。<br />
-                  そんな想いを抱き、NEXT BRINOを創業。現在は6つの事業で理念を追求する。
-                </p>
-                {/* スマホ用 */}
-                <p className="ms-profile-sp">
-                  2001年生まれ。学生時代はサッカーに打ち込み、<br />
-                  専門分野では主に健康・医療、情報、法律を学ぶ。
-                </p>
-                <p className="ms-profile-sp">
-                  働く人の心と時間に余白をもたらす事ができる。<br />
-                  そんな環境を創るために、NEXT BRINOを創業。<br />
-                  現在は6つの事業で理念を追求する。
-                </p>
-              </div>
+            {/* 役職・署名 */}
+            <div className="ms-sign-row" style={fadeUp(s2.visible, 420, s2.isMobile)}>
+              <span className="ms-sign-label">最高経営責任者 / CEO</span>
+              <Image
+                src="/images/ceo-sign.webp"
+                alt="署名"
+                width={5400}
+                height={2354}
+                className="ms-sign-img"
+                sizes="(max-width: 768px) 40vw, 14vw"
+              />
             </div>
           </div>
         </div>
@@ -375,7 +360,32 @@ export default function MessageSections() {
           margin: 0 0 10px;
         }
 
-        /* プロフィール */
+        /* 役職・署名 */
+        .ms-sign-row {
+          margin-top: 40px;
+          display: flex;
+          align-items: flex-end;
+          justify-content: flex-end;
+          gap: 16px;
+        }
+        .ms-sign-label {
+          font-size: .75rem;
+          letter-spacing: .28em;
+          color: #9d8c56;
+          font-weight: 700;
+        }
+        .ms-sign-img {
+          width: clamp(110px, 12vw, 160px);
+          height: auto;
+          filter: brightness(0) invert(1);
+          opacity: 0.85;
+          margin-bottom: -10px;
+        }
+        @media (max-width: 768px) {
+          .ms-sign-row { justify-content: center; margin-bottom: 40px; }
+        }
+
+        /* プロフィール（旧） */
         .ms-profile {
           margin-top: 36px;
         }

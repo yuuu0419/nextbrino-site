@@ -5,7 +5,6 @@ import Image from "next/image";
 import PageHero from "../components/PageHero";
 import Ticker from "../components/Ticker";
 import SplitTitle from "../components/SplitTitle";
-import MessageLayout from "../components/MessageLayout";
 import MessageSections from "../components/MessageSections";
 import FadeIn from "../components/FadeIn";
 export const metadata: Metadata = {
@@ -50,11 +49,6 @@ export default function MessagePage() {
             className="msg-header-sign"
           />
         </div>
-      </div>
-
-      <div className="msg-bg-wrap">
-        <div className="msg-bg-dots" />
-        <MessageLayout />
       </div>
 
       <MessageSections />
