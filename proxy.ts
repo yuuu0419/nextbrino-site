@@ -30,7 +30,31 @@ function isAuthorized(authHeader: string | null, user: string, pass: string): bo
   return userOk && passOk;
 }
 
+// ─────────────────────────────────────────────
+// サイトの一時非表示スイッチ（n-bright.jp と同じ方式）
+//   true  … 全ページ・全APIが 404 になる
+//   false … 通常どおり公開（/hearing-form のBasic認証も有効）
+// 戻すときは false にして、main に push する。
+// ─────────────────────────────────────────────
+const SITE_HIDDEN = true;
+
 export function proxy(req: NextRequest) {
+  if (SITE_HIDDEN) {
+    return new NextResponse("Not Found", {
+      status: 404,
+      headers: {
+        "content-type": "text/plain; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "no-store",
+      },
+    });
+  }
+
+  const path = req.nextUrl.pathname;
+  if (!path.startsWith("/hearing-form") && !path.startsWith("/api/hearing-form")) {
+    return NextResponse.next();
+  }
+
   const user = process.env.HEARING_FORM_USER;
   const pass = process.env.HEARING_FORM_PASSWORD;
 
@@ -46,5 +70,6 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/hearing-form/:path*", "/api/hearing-form/:path*"],
+  // /_next とアイコン類は対象外
+  matcher: ["/((?!_next/|favicon\\.ico|icon\\.png|apple-icon\\.png).*)"],
 };
